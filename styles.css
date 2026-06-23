@@ -1,0 +1,312 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+  color: #222;
+}
+
+
+.site-header {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: #a0a8c0;
+  font-size: 0.95rem;
+}
+
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: #1a1a2e;
+  color: #a0a8c0;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+
+.back-link {
+  display: inline-block;
+  margin: 1.5rem 2rem;
+  color: #4a6fa5;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+
+
+.index-main {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+}
+
+.cards-nav {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card-nav {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 240px;
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-nav:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+}
+
+.card-num {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4a6fa5;
+}
+
+.card-nav h2 {
+  margin: 0.5rem 0 0.8rem;
+  font-size: 1.3rem;
+}
+
+.card-nav p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+
+
+.flexbox-main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.flexbox-main h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: #1a1a2e;
+}
+
+.controles {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.controles button {
+  padding: 0.5rem 1.2rem;
+  background-color: #4a6fa5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.controles button:hover {
+  background-color: #3a5a8a;
+}
+
+.tarjetas-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background-color 0.3s;
+}
+
+.tarjeta.resaltada {
+  background-color: #fff3cd;
+  border: 2px solid #f0ad00;
+}
+
+.tarjeta h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: #1a1a2e;
+}
+
+.tarjeta p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.tarjeta .precio {
+  font-weight: bold;
+  color: #4a6fa5;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+
+
+.personas-main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.personas-main h2 {
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+.formulario-personas {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+}
+
+.formulario-personas h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.fila-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.fila-form input {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.fila-form input:focus {
+  outline: none;
+  border-color: #4a6fa5;
+}
+
+.btn-agregar {
+  padding: 0.6rem 1.5rem;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.btn-agregar:hover {
+  background-color: #1b5e20;
+}
+
+.tabla-personas {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.tabla-personas th {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.tabla-personas td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.tabla-personas tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-personas tr:hover td {
+  background-color: #f8f9fa;
+}
+
+.btn-eliminar {
+  padding: 0.3rem 0.8rem;
+  background-color: #c62828;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background-color 0.2s;
+}
+
+.btn-eliminar:hover {
+  background-color: #8b0000;
+}
+
+.imc-bajo    { color: #1565c0; font-weight: bold; }
+.imc-normal  { color: #2e7d32; font-weight: bold; }
+.imc-sobrepeso { color: #e65100; font-weight: bold; }
+.imc-obeso   { color: #c62828; font-weight: bold; }
+
+.msg-error {
+  color: #c62828;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  min-height: 1.2em;
+}
+
+
+
+.react-main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
