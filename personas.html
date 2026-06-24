@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 2 - Personas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Ejercicio 2 — Personas</h1>
+    <p class="subtitle">Formulario con tabla dinámica e IMC</p>
+  </header>
+
+  <a href="index.html" class="back-link">← Volver al inicio</a>
+
+  <main class="personas-main">
+    <h2>Registrar personas</h2>
+
+    <div class="formulario-personas">
+      <h3>Agregar persona</h3>
+      <div class="fila-form">
+        <input type="text"   id="nombre"   placeholder="Nombre" />
+        <input type="text"   id="apellido" placeholder="Apellido" />
+        <input type="number" id="edad"     placeholder="Edad" min="0" />
+        <input type="number" id="altura"   placeholder="Altura (m)" step="0.01" min="0" />
+        <input type="number" id="peso"     placeholder="Peso (kg)" step="0.1" min="0" />
+      </div>
+      <button class="btn-agregar" onclick="agregarPersona()">Agregar</button>
+      <p class="msg-error" id="msg-error"></p>
+    </div>
+
+    <table class="tabla-personas" id="tabla-personas">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Edad</th>
+          <th>Altura (m)</th>
+          <th>Peso (kg)</th>
+          <th>IMC</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla">
+        <!-- Las filas se agregan con JavaScript -->
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <p>TP &mdash; Desarrollo Web</p>
+  </footer>
+
+  <script>
+    var personas = [];
+
+    function calcularIMC(peso, altura) {
+      if (altura <= 0) return 0;
+      return peso / (altura * altura);
+    }
+
+    function clasificarIMC(imc) {
+      if (imc < 18.5) return { texto: imc.toFixed(2) + " (Bajo peso)", clase: "imc-bajo" };
+      if (imc < 25)   return { texto: imc.toFixed(2) + " (Normal)",    clase: "imc-normal" };
+      if (imc < 30)   return { texto: imc.toFixed(2) + " (Sobrepeso)", clase: "imc-sobrepeso" };
+      return           { texto: imc.toFixed(2) + " (Obesidad)",         clase: "imc-obeso" };
+    }
+
+    function agregarPersona() {
+      var nombre   = document.getElementById("nombre").value.trim();
+      var apellido = document.getElementById("apellido").value.trim();
+      var edad     = document.getElementById("edad").value.trim();
+      var altura   = parseFloat(document.getElementById("altura").value);
+      var peso     = parseFloat(document.getElementById("peso").value);
+      var msgError = document.getElementById("msg-error");
+
+      if (!nombre || !apellido || !edad || isNaN(altura) || isNaN(peso)) {
+        msgError.textContent = "Por favor completá todos los campos.";
+        return;
+      }
+
+      if (altura <= 0 || peso <= 0 || parseInt(edad) <= 0) {
+        msgError.textContent = "Los valores deben ser mayores a cero.";
+        return;
+      }
+
+      msgError.textContent = "";
+
+      var persona = {
+        nombre:   nombre,
+        apellido: apellido,
+        edad:     parseInt(edad),
+        altura:   altura,
+        peso:     peso,
+        id:       Date.now()
+      };
+
+      personas.push(persona);
+      renderTabla();
+      limpiarFormulario();
+    }
+
+    function eliminarPersona(id) {
+      personas = personas.filter(function(p) {
+        return p.id !== id;
+      });
+      renderTabla();
+    }
+
+    function renderTabla() {
+      var tbody = document.getElementById("cuerpo-tabla");
+      tbody.innerHTML = "";
+
+      if (personas.length === 0) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="7" style="text-align:center; color:#999; padding:1.5rem;">No hay personas registradas todavía.</td>';
+        tbody.appendChild(tr);
+        return;
+      }
+
+      personas.forEach(function(p) {
+        var imc  = calcularIMC(p.peso, p.altura);
+        var info = clasificarIMC(imc);
+
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + p.nombre + "</td>" +
+          "<td>" + p.apellido + "</td>" +
+          "<td>" + p.edad + "</td>" +
+          "<td>" + p.altura.toFixed(2) + "</td>" +
+          "<td>" + p.peso.toFixed(1) + "</td>" +
+          '<td class="' + info.clase + '">' + info.texto + "</td>" +
+          '<td><button class="btn-eliminar" onclick="eliminarPersona(' + p.id + ')">Eliminar</button></td>';
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("nombre").value   = "";
+      document.getElementById("apellido").value = "";
+      document.getElementById("edad").value     = "";
+      document.getElementById("altura").value   = "";
+      document.getElementById("peso").value     = "";
+    }
+
+    
+    renderTabla();
+  </script>
+</body>
+</html>
