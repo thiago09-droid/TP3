@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 3 - React</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Ejercicio 3 — React</h1>
+    <p class="subtitle">Formulario y tabla de personas con React</p>
+  </header>
+
+  <a href="index.html" class="back-link">← Volver al inicio</a>
+
+  <div id="app" class="react-main"></div>
+
+  <footer class="site-footer">
+    <p>TP &mdash; Desarrollo Web</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function calcularIMC(peso, altura) {
+      if (altura <= 0) return 0;
+      return peso / (altura * altura);
+    }
+
+    function clasificarIMC(imc) {
+      if (imc < 18.5) return { texto: imc.toFixed(2) + " (Bajo peso)",  clase: "imc-bajo" };
+      if (imc < 25)   return { texto: imc.toFixed(2) + " (Normal)",     clase: "imc-normal" };
+      if (imc < 30)   return { texto: imc.toFixed(2) + " (Sobrepeso)",  clase: "imc-sobrepeso" };
+      return           { texto: imc.toFixed(2) + " (Obesidad)",          clase: "imc-obeso" };
+    }
+
+    function Formulario({ onAgregar }) {
+      const [campos, setCampos] = useState({
+        nombre: "", apellido: "", edad: "", altura: "", peso: ""
+      });
+      const [error, setError] = useState("");
+
+      function handleChange(e) {
+        setCampos({ ...campos, [e.target.name]: e.target.value });
+      }
+
+      function handleAgregar() {
+        const { nombre, apellido, edad, altura, peso } = campos;
+
+        if (!nombre.trim() || !apellido.trim() || !edad || !altura || !peso) {
+          setError("Por favor completá todos los campos.");
+          return;
+        }
+
+        const a = parseFloat(altura);
+        const p = parseFloat(peso);
+        const e = parseInt(edad);
+
+        if (a <= 0 || p <= 0 || e <= 0) {
+          setError("Los valores deben ser mayores a cero.");
+          return;
+        }
+
+        setError("");
+        onAgregar({ nombre, apellido, edad: e, altura: a, peso: p, id: Date.now() });
+        setCampos({ nombre: "", apellido: "", edad: "", altura: "", peso: "" });
+      }
+
+      return (
+        <div className="formulario-personas">
+          <h3>Agregar persona</h3>
+          <div className="fila-form">
+            <input name="nombre"   placeholder="Nombre"      value={campos.nombre}   onChange={handleChange} />
+            <input name="apellido" placeholder="Apellido"    value={campos.apellido} onChange={handleChange} />
+            <input name="edad"     placeholder="Edad"        value={campos.edad}     onChange={handleChange} type="number" min="0" />
+            <input name="altura"   placeholder="Altura (m)"  value={campos.altura}   onChange={handleChange} type="number" step="0.01" min="0" />
+            <input name="peso"     placeholder="Peso (kg)"   value={campos.peso}     onChange={handleChange} type="number" step="0.1"  min="0" />
+          </div>
+          <button className="btn-agregar" onClick={handleAgregar}>Agregar</button>
+          <p className="msg-error">{error}</p>
+        </div>
+      );
+    }
+
+    function FilaPersona({ persona, onEliminar }) {
+      const imc  = calcularIMC(persona.peso, persona.altura);
+      const info = clasificarIMC(imc);
+
+      return (
+        <tr>
+          <td>{persona.nombre}</td>
+          <td>{persona.apellido}</td>
+          <td>{persona.edad}</td>
+          <td>{persona.altura.toFixed(2)}</td>
+          <td>{persona.peso.toFixed(1)}</td>
+          <td className={info.clase}>{info.texto}</td>
+          <td>
+            <button className="btn-eliminar" onClick={() => onEliminar(persona.id)}>
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      );
+    }
+
+    function TablaPersonas({ personas, onEliminar }) {
+      return (
+        <table className="tabla-personas">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Edad</th>
+              <th>Altura (m)</th>
+              <th>Peso (kg)</th>
+              <th>IMC</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {personas.length === 0 ? (
+              <tr>
+                <td colSpan="7" style={{ textAlign: "center", color: "#999", padding: "1.5rem" }}>
+                  No hay personas registradas todavía.
+                </td>
+              </tr>
+            ) : (
+              personas.map(p => (
+                <FilaPersona key={p.id} persona={p} onEliminar={onEliminar} />
+              ))
+            )}
+          </tbody>
+        </table>
+      );
+    }
+
+    function App() {
+      const [personas, setPersonas] = useState([]);
+
+      function agregarPersona(persona) {
+        setPersonas([...personas, persona]);
+      }
+
+      function eliminarPersona(id) {
+        setPersonas(personas.filter(p => p.id !== id));
+      }
+
+      return (
+        <div>
+          <h2 style={{ marginBottom: "1rem", color: "#1a1a2e" }}>Registrar personas</h2>
+          <Formulario onAgregar={agregarPersona} />
+          <TablaPersonas personas={personas} onEliminar={eliminarPersona} />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("app"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
