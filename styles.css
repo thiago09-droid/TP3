@@ -12,6 +12,7 @@ body {
 
 
 .site-header {
+ /* color de fondo principal */
   background-color: #1a1a2e;
   color: white;
   padding: 2rem;
